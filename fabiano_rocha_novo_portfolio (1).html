@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabiano Rocha — Jovem Aprendiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+/* ============================
+   RESET & VARIABLES
+============================ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0D0D10;
+  --ink2:#1A1A22;
+  --ink3:#2C2C38;
+  --surface:#F5F5F7;
+  --surface2:#EEEEF2;
+  --card-dark:#13131A;
+  --card-dark2:#1C1C26;
+  --green:#AAFF45;
+  --green2:#8FE834;
+  --green-glow:rgba(170,255,69,0.22);
+  --white:#FFFFFF;
+  --muted:#8A8A9E;
+  --muted2:#B0B0C2;
+  --border-dark:rgba(255,255,255,0.07);
+  --border-light:rgba(0,0,0,0.07);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--surface);color:var(--ink);line-height:1.6;overflow-x:hidden}
+
+/* ============================
+   NAV — dark capsule
+============================ */
+.nav-wrap{
+  position:fixed;top:1.2rem;left:50%;transform:translateX(-50%);
+  z-index:200;width:calc(100% - 3rem);max-width:900px;
+}
+nav{
+  background:rgba(13,13,16,0.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:100px;
+  border:1px solid rgba(255,255,255,0.09);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.4rem;height:54px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+.nav-logo{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;font-size:1.05rem;letter-spacing:.02em;
+  color:var(--white);
+}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;gap:.3rem}
+.nav-links a{
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;
+  color:rgba(255,255,255,.55);text-decoration:none;
+  padding:.38rem .85rem;border-radius:100px;
+  transition:color .2s,background .2s;cursor:pointer;
+}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,.08)}
+.nav-cta{
+  background:var(--green);color:var(--ink);
+  font-size:.72rem;font-weight:700;letter-spacing:.05em;
+  padding:.42rem 1.1rem;border-radius:100px;
+  text-decoration:none;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  white-space:nowrap;
+}
+.nav-cta:hover{background:var(--green2);transform:translateY(-1px);box-shadow:0 6px 20px var(--green-glow)}
+
+/* ============================
+   HERO — light bg, centered
+============================ */
+.hero{
+  background:var(--surface);
+  padding:9rem 2rem 5rem;
+  position:relative;overflow:hidden;
+  min-height:100vh;display:flex;align-items:center;
+}
+/* Decorative blobs */
+.hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(170,255,69,.13) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-80px;left:-60px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(170,255,69,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+/* Decorative arc */
+.hero-arc{
+  position:absolute;top:50%;right:12%;transform:translateY(-55%);
+  width:280px;height:280px;border-radius:50%;
+  border:1px dashed rgba(170,255,69,.35);
+  pointer-events:none;
+}
+.hero-arc::after{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:200px;height:200px;border-radius:50%;
+  border:1px dashed rgba(170,255,69,.2);
+}
+.hero-inner{
+  max-width:1000px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 380px;gap:3rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:var(--ink);border-radius:100px;
+  padding:.32rem .9rem;
+  font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--green);margin-bottom:1.6rem;
+}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+.hero-h1{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;
+  font-size:clamp(3rem,6.5vw,5.2rem);
+  line-height:1.0;letter-spacing:-.02em;
+  color:var(--ink);margin-bottom:1.2rem;
+}
+.hero-h1 .accent{
+  display:inline-block;
+  background:var(--green);
+  color:var(--ink);
+  border-radius:12px;
+  padding:0 .3em;
+  line-height:1.1;
+}
+.hero-sub{
+  font-size:1.05rem;font-weight:400;color:var(--muted);
+  max-width:420px;line-height:1.75;margin-bottom:2.2rem;
+}
+.hero-actions{display:flex;gap:.85rem;flex-wrap:wrap}
+.btn-dark{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--ink);color:var(--white);
+  padding:.75rem 1.8rem;border-radius:100px;
+  font-size:.82rem;font-weight:700;letter-spacing:.04em;
+  text-decoration:none;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 4px 18px rgba(0,0,0,.18);
+}
+.btn-dark:hover{background:var(--ink3);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.btn-green{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--green);color:var(--ink);
+  padding:.75rem 1.8rem;border-radius:100px;
+  font-size:.82rem;font-weight:700;letter-spacing:.04em;
+  text-decoration:none;
+  transition:background .2s,transform .15s,box-shadow .2s;
+}
+.btn-green:hover{background:var(--green2);transform:translateY(-3px);box-shadow:0 10px 30px var(--green-glow)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:transparent;color:var(--ink);
+  padding:.72rem 1.6rem;border-radius:100px;
+  font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  text-decoration:none;
+  border:1.5px solid rgba(0,0,0,.15);
+  transition:border-color .2s,background .2s,transform .15s;
+}
+.btn-outline:hover{border-color:var(--ink);background:var(--ink);color:var(--white);transform:translateY(-3px)}
+
+/* Hero right — avatar card */
+.hero-right{position:relative;display:flex;flex-direction:column;gap:1rem}
+.hero-avatar-wrap{
+  background:var(--ink2);border-radius:28px;
+  overflow:hidden;position:relative;
+  aspect-ratio:3/4;
+  box-shadow:0 24px 64px rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-avatar-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(170,255,69,.12) 0%,transparent 55%);
+}
+.hero-initials{
+  font-size:7rem;font-weight:800;color:rgba(255,255,255,.06);
+  position:absolute;bottom:-10px;right:10px;letter-spacing:-.04em;
+  font-family:'Plus Jakarta Sans',sans-serif;line-height:1;
+  user-select:none;
+}
+.hero-avatar-label{
+  position:relative;z-index:1;text-align:center;padding:2rem;
+}
+.hero-avatar-icon{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),#72CC1A);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;font-weight:800;color:var(--ink);
+  margin:0 auto 1rem;
+  box-shadow:0 0 0 8px rgba(170,255,69,.18);
+}
+.hero-avatar-name{font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:.2rem}
+.hero-avatar-role{font-size:.75rem;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.hero-badge{
+  position:absolute;
+  background:var(--green);color:var(--ink);
+  border-radius:100px;padding:.35rem .95rem;
+  font-size:.7rem;font-weight:800;letter-spacing:.06em;
+  display:flex;align-items:center;gap:.4rem;
+  box-shadow:0 4px 20px var(--green-glow);
+}
+.hero-badge-tl{top:16px;right:-14px}
+.hero-badge-br{bottom:20px;left:-14px}
+
+/* Hero loc */
+.hero-loc{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--white);border:1px solid var(--border-light);
+  border-radius:100px;padding:.4rem 1rem;
+  font-size:.72rem;font-weight:600;color:var(--muted);
+  width:fit-content;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.hero-loc i{color:var(--green);font-size:.9rem}
+
+/* ============================
+   STATS BAR
+============================ */
+.stats-bar{
+  background:var(--ink);
+  padding:2.5rem 2rem;
+}
+.stats-inner{
+  max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:rgba(255,255,255,.06);
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+}
+.stat{
+  background:var(--card-dark);
+  padding:1.6rem 1.8rem;
+  display:flex;flex-direction:column;gap:.25rem;
+  transition:background .25s;cursor:default;
+}
+.stat:hover{background:var(--card-dark2)}
+.stat-num{
+  font-size:2.2rem;font-weight:800;
+  color:var(--green);line-height:1;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.stat-label{font-size:.72rem;color:rgba(255,255,255,.45);font-weight:500;line-height:1.4}
+
+/* ============================
+   COMMON SECTION STYLES
+============================ */
+.section{padding:5.5rem 2rem}
+.sec-inner{max-width:1000px;margin:0 auto}
+.sec-label{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.65rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--green);margin-bottom:.9rem;
+}
+.sec-label::before{content:'';width:18px;height:2px;background:var(--green);border-radius:2px}
+.sec-h{
+  font-size:clamp(2.2rem,4.5vw,3.4rem);
+  font-weight:800;letter-spacing:-.025em;line-height:1.05;
+  margin-bottom:2.8rem;
+}
+.sec-h em{font-style:normal;color:var(--green)}
+/* light bg sections */
+.s-light{background:var(--surface)}
+.s-light .sec-h{color:var(--ink)}
+/* dark bg sections */
+.s-dark{background:var(--ink)}
+.s-dark .sec-label{color:var(--green)}
+.s-dark .sec-h{color:var(--white)}
+/* alt light */
+.s-alt{background:var(--surface2)}
+.s-alt .sec-h{color:var(--ink)}
+
+/* ============================
+   SOBRE
+============================ */
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.sobre-text{display:flex;flex-direction:column;gap:1.1rem}
+.sobre-text p{font-size:.97rem;color:#4A4A5E;line-height:1.9;font-weight:400}
+.sobre-text strong{color:var(--ink);font-weight:700}
+.sobre-right{display:flex;flex-direction:column;gap:1rem}
+.dna-card{
+  background:var(--ink);border-radius:20px;
+  padding:1.8rem;
+  position:relative;overflow:hidden;
+}
+.dna-card::after{
+  content:'DNA';
+  position:absolute;right:-14px;bottom:-24px;
+  font-size:7rem;font-weight:800;
+  color:rgba(170,255,69,.06);line-height:1;pointer-events:none;
+}
+.dna-card-label{
+  font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--green);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.4rem;
+}
+.dna-row{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.9rem}
+.dna-num{font-size:2.4rem;font-weight:800;color:var(--white);line-height:1}
+.dna-txt{font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.4}
+.dna-divider{height:1px;background:rgba(255,255,255,.06);margin:1rem 0}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{
+  font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:.22rem .7rem;border-radius:100px;
+  background:rgba(170,255,69,.1);border:1px solid rgba(170,255,69,.22);
+  color:var(--green);
+  transition:background .2s;cursor:default;
+}
+.chip:hover{background:rgba(170,255,69,.2)}
+
+.diffs-card{
+  background:var(--surface2);border-radius:20px;
+  padding:1.4rem 1.6rem;
+  display:flex;flex-direction:column;gap:.65rem;
+  border:1px solid var(--border-light);
+}
+.diff-item{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.55rem .7rem;border-radius:12px;
+  transition:background .2s;cursor:default;
+}
+.diff-item:hover{background:rgba(170,255,69,.06)}
+.diff-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--green);font-size:.9rem;flex-shrink:0;
+}
+.diff-text{font-size:.85rem;font-weight:600;color:var(--ink)}
+
+/* ============================
+   EXPERIÊNCIA
+============================ */
+.exp-list{display:flex;flex-direction:column;gap:.85rem}
+.exp-card{
+  background:var(--card-dark2);border-radius:20px;
+  border:1px solid var(--border-dark);
+  overflow:hidden;
+  display:grid;grid-template-columns:72px 1fr;
+  transition:border-color .25s,transform .2s,box-shadow .2s;cursor:default;
+}
+.exp-card:hover{
+  border-color:rgba(170,255,69,.3);
+  transform:translateX(6px);
+  box-shadow:0 12px 40px rgba(0,0,0,.3);
+}
+.exp-year{
+  background:rgba(170,255,69,.08);
+  display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--green);padding:.8rem .5rem;
+  border-right:1px solid var(--border-dark);
+}
+.exp-body{padding:1.4rem 1.6rem}
+.exp-cargo{
+  font-size:1rem;font-weight:800;color:var(--white);
+  letter-spacing:-.01em;margin-bottom:.18rem;
+}
+.exp-empresa{
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--green);margin-bottom:.85rem;
+}
+.exp-list-items{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.exp-list-items li{
+  font-size:.84rem;color:rgba(255,255,255,.55);
+  padding-left:.95rem;position:relative;line-height:1.6;
+}
+.exp-list-items li::before{
+  content:'';position:absolute;left:0;top:.56rem;
+  width:4px;height:4px;border-radius:50%;background:var(--green);
+}
+.exp-list-items li strong{color:var(--green);font-weight:700}
+
+/* ============================
+   PROJETOS
+============================ */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.proj-card{
+  background:var(--white);border-radius:20px;
+  border:1px solid var(--border-light);
+  padding:1.8rem;
+  display:flex;flex-direction:column;gap:1rem;
+  transition:transform .25s,box-shadow .25s,border-color .25s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.proj-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green),var(--green2));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .35s ease;
+}
+.proj-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 50px rgba(0,0,0,.1);
+  border-color:rgba(170,255,69,.3);
+}
+.proj-card:hover::before{transform:scaleX(1)}
+.proj-num{
+  font-size:3rem;font-weight:800;color:rgba(0,0,0,.05);
+  line-height:1;margin-bottom:-.5rem;
+}
+.proj-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--green);font-size:1.1rem;
+}
+.proj-title{font-size:.95rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.proj-desc{font-size:.82rem;color:var(--muted);line-height:1.7;flex:1}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.p-chip{
+  font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:.2rem .65rem;border-radius:100px;
+  background:rgba(170,255,69,.1);border:1px solid rgba(170,255,69,.25);
+  color:#2A7A0A;
+}
+
+/* ============================
+   HABILIDADES
+============================ */
+.hab-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.hab-col-title{
+  font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--green);margin-bottom:1rem;display:flex;align-items:center;gap:.4rem;
+}
+.skill-list{display:flex;flex-direction:column;gap:.55rem}
+.skill-item{
+  background:var(--card-dark2);border-radius:14px;
+  border:1px solid var(--border-dark);
+  padding:.85rem 1.1rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:border-color .2s,transform .18s;cursor:pointer;user-select:none;
+}
+.skill-item:hover,.skill-item.on{
+  border-color:rgba(170,255,69,.35);transform:translateX(5px);
+}
+.skill-item-left{display:flex;align-items:center;gap:.75rem}
+.skill-item-icon{
+  width:32px;height:32px;border-radius:9px;
+  background:rgba(170,255,69,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--green);font-size:.9rem;flex-shrink:0;
+  transition:background .2s;
+}
+.skill-item:hover .skill-item-icon,.skill-item.on .skill-item-icon{background:rgba(170,255,69,.2)}
+.skill-name{font-size:.86rem;font-weight:600;color:rgba(255,255,255,.7);transition:color .2s}
+.skill-item:hover .skill-name,.skill-item.on .skill-name{color:var(--green)}
+.skill-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15);transition:background .2s;flex-shrink:0}
+.skill-item:hover .skill-dot,.skill-item.on .skill-dot{background:var(--green)}
+
+/* Soft skills */
+.soft-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.4rem}
+.soft-card{
+  background:var(--card-dark2);border-radius:14px;
+  border:1px solid var(--border-dark);
+  padding:.85rem 1rem;
+  display:flex;align-items:center;gap:.7rem;
+  transition:border-color .2s,transform .18s;cursor:default;
+}
+.soft-card:hover{border-color:rgba(170,255,69,.25);transform:translateY(-3px)}
+.soft-card i{color:var(--green);font-size:1rem;flex-shrink:0}
+.soft-card span{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.65)}
+
+/* ============================
+   CURSOS
+============================ */
+.cur-hero{
+  background:linear-gradient(135deg,var(--card-dark2) 0%,rgba(170,255,69,.07) 100%);
+  border-radius:20px;
+  border:1px solid rgba(170,255,69,.2);
+  padding:2rem 2.2rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1.5rem;margin-bottom:1.2rem;
+  position:relative;overflow:hidden;
+}
+.cur-hero::after{
+  content:'FORMAÇÃO';
+  position:absolute;right:-8px;bottom:-22px;
+  font-size:6rem;font-weight:800;
+  color:rgba(170,255,69,.04);line-height:1;pointer-events:none;
+  letter-spacing:-.02em;
+}
+.cur-badge{
+  font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  background:rgba(170,255,69,.15);color:var(--green);
+  padding:.2rem .75rem;border-radius:100px;margin-bottom:.6rem;display:inline-block;
+}
+.cur-hero-title{font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:.2rem;letter-spacing:-.015em}
+.cur-hero-inst{font-size:.78rem;color:rgba(255,255,255,.4)}
+.cur-status{
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  color:var(--green);background:rgba(170,255,69,.1);
+  border:1px solid rgba(170,255,69,.25);border-radius:100px;
+  padding:.38rem 1rem;white-space:nowrap;
+  display:flex;align-items:center;gap:.4rem;
+}
+.cur-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.cur-card{
+  background:var(--card-dark2);border-radius:16px;
+  border:1px solid var(--border-dark);
+  padding:1.1rem 1.3rem;
+  display:flex;align-items:center;gap:.95rem;
+  transition:border-color .2s,transform .2s;cursor:default;
+}
+.cur-card:hover{border-color:rgba(170,255,69,.25);transform:translateX(4px)}
+.cur-icon{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:rgba(170,255,69,.1);border:1px solid rgba(170,255,69,.18);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--green);font-size:1rem;
+}
+.cur-title{font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.15rem}
+.cur-inst{font-size:.72rem;color:rgba(255,255,255,.35)}
+.cur-meta{display:flex;gap:.5rem;margin-top:.3rem;align-items:center}
+.cur-carga{
+  font-size:.6rem;font-weight:700;letter-spacing:.06em;
+  color:var(--green);background:rgba(170,255,69,.1);
+  padding:.12rem .55rem;border-radius:100px;
+}
+.cur-ano{font-size:.69rem;color:rgba(255,255,255,.3)}
+
+/* ============================
+   IDIOMAS STRIP
+============================ */
+.lang-strip{
+  background:var(--surface2);
+  border-top:1px solid var(--border-light);
+  border-bottom:1px solid var(--border-light);
+  padding:1.6rem 2rem;
+}
+.lang-inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.lang-label{font-size:.65rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.lang-items{display:flex;gap:.7rem;flex-wrap:wrap}
+.lang-pill{
+  display:flex;align-items:center;gap:.55rem;
+  background:var(--white);border:1px solid var(--border-light);
+  border-radius:100px;padding:.4rem 1.1rem;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+.lang-dot{width:7px;height:7px;border-radius:50%}
+.lang-name{font-size:.8rem;font-weight:700;color:var(--ink)}
+.lang-lvl{font-size:.7rem;color:var(--muted);margin-left:.1rem}
+
+/* ============================
+   CONTATO
+============================ */
+.cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cont-cta{
+  background:var(--green);border-radius:20px;
+  padding:2.5rem 2.2rem;
+  display:flex;flex-direction:column;gap:1rem;
+  justify-content:center;
+  position:relative;overflow:hidden;
+  grid-column:span 2;
+}
+.cont-cta::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:300px;height:300px;border-radius:50%;
+  background:rgba(255,255,255,.12);pointer-events:none;
+}
+.cont-cta-tag{font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,0,0,.45);margin-bottom:.2rem}
+.cont-cta-h{font-size:2rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.cont-cta-sub{font-size:.9rem;color:rgba(0,0,0,.5);max-width:400px}
+.cont-cta-actions{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:.4rem}
+
+/* Social cards with brand palette */
+.cont-card{
+  border-radius:20px;
+  border:1.5px solid transparent;
+  padding:1.5rem 1.6rem;
+  display:flex;flex-direction:column;gap:.6rem;
+  text-decoration:none;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  position:relative;overflow:hidden;
+  background:var(--ink);
+}
+.cont-card::after{
+  content:'';position:absolute;inset:0;
+  opacity:0;transition:opacity .3s;
+  border-radius:20px;
+}
+.cont-card:hover{transform:translateY(-7px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+
+/* LinkedIn — blue */
+.cont-card.li{border-color:rgba(10,102,194,.35)}
+.cont-card.li:hover{border-color:#0A66C2;box-shadow:0 20px 50px rgba(10,102,194,.25)}
+.cont-card.li .cont-card-ico{
+  width:48px;height:48px;border-radius:14px;
+  background:#0A66C2;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;color:#fff;
+  box-shadow:0 4px 16px rgba(10,102,194,.4);
+}
+.cont-card.li .cont-brand{color:#0A66C2}
+.cont-card.li .cont-arrow{color:#0A66C2}
+
+/* E-mail — Gmail red */
+.cont-card.em{border-color:rgba(234,67,53,.3)}
+.cont-card.em:hover{border-color:#EA4335;box-shadow:0 20px 50px rgba(234,67,53,.2)}
+.cont-card.em .cont-card-ico{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,#EA4335,#FBBC05);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;color:#fff;
+  box-shadow:0 4px 16px rgba(234,67,53,.35);
+}
+.cont-card.em .cont-brand{color:#EA4335}
+.cont-card.em .cont-arrow{color:#EA4335}
+
+/* WhatsApp — green */
+.cont-card.wa{border-color:rgba(37,211,102,.3)}
+.cont-card.wa:hover{border-color:#25D366;box-shadow:0 20px 50px rgba(37,211,102,.2)}
+.cont-card.wa .cont-card-ico{
+  width:48px;height:48px;border-radius:14px;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;color:#fff;
+  box-shadow:0 4px 16px rgba(37,211,102,.4);
+}
+.cont-card.wa .cont-brand{color:#25D366}
+.cont-card.wa .cont-arrow{color:#25D366}
+
+/* Instagram — gradient */
+.cont-card.ig{border-color:rgba(193,43,202,.3)}
+.cont-card.ig:hover{border-color:#C13584;box-shadow:0 20px 50px rgba(193,43,202,.22)}
+.cont-card.ig .cont-card-ico{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,#FFDC80,#FCAF45,#F77737,#F56040,#FD1D1D,#E1306C,#C13584,#833AB4,#5851DB,#405DE6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;color:#fff;
+  box-shadow:0 4px 16px rgba(193,43,202,.4);
+}
+.cont-card.ig .cont-brand{background:linear-gradient(90deg,#F56040,#C13584);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cont-card.ig .cont-arrow{color:#C13584}
+
+.cont-card-top{display:flex;align-items:center;justify-content:space-between}
+.cont-brand{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:.6rem}
+.cont-label{font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.cont-val{font-size:.9rem;font-weight:700;color:var(--white);line-height:1.3}
+.cont-arrow{
+  font-size:1rem;
+  transition:transform .2s;
+}
+.cont-card:hover .cont-arrow{transform:translate(4px,-4px)}
+
+/* ============================
+   INSTAGRAM HIGHLIGHT
+============================ */
+.ig-strip{
+  background:linear-gradient(135deg,var(--ink2),var(--card-dark));
+  padding:2.2rem 2rem;
+  border-top:1px solid var(--border-dark);
+}
+.ig-inner{
+  max-width:1000px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;
+}
+.ig-info{display:flex;align-items:center;gap:1rem}
+.ig-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#FFDA44,#FF5E62,#C12BCA);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--white);font-size:1.3rem;
+  flex-shrink:0;
+}
+.ig-handle{font-size:1rem;font-weight:800;color:var(--white)}
+.ig-sub{font-size:.75rem;color:rgba(255,255,255,.4)}
+.ig-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,#FFDA44,#FF5E62,#C12BCA);
+  color:var(--white);padding:.65rem 1.5rem;border-radius:100px;
+  font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-decoration:none;transition:transform .2s,box-shadow .2s;
+}
+.ig-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(193,43,202,.35)}
+
+/* ============================
+   FOOTER
+============================ */
+footer{
+  background:#08080C;
+  border-top:1px solid var(--border-dark);
+  padding:2.5rem 2rem;
+  text-align:center;
+}
+.footer-name{font-size:1.2rem;font-weight:800;color:rgba(255,255,255,.7);margin-bottom:.3rem;letter-spacing:-.01em}
+.footer-name span{color:var(--green)}
+.footer-ig{font-size:.75rem;color:rgba(255,255,255,.3);margin-bottom:.3rem}
+.footer-copy{font-size:.65rem;color:rgba(255,255,255,.18);letter-spacing:.06em}
+
+/* ============================
+   SCROLL ANIMATION
+============================ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media(max-width:820px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .hero{padding:7rem 1.4rem 4rem;min-height:auto}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .hero-right{display:none}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .section{padding:4rem 1.4rem}
+  .sobre-grid{grid-template-columns:1fr;gap:2rem}
+  .proj-grid{grid-template-columns:1fr}
+  .hab-grid{grid-template-columns:1fr;gap:1.5rem}
+  .cont-grid{grid-template-columns:1fr}
+  .cont-cta{grid-column:span 1}
+  .cur-grid{grid-template-columns:1fr}
+  .soft-grid{grid-template-columns:1fr}
+  footer{padding:2rem 1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav>
+    <span class="nav-logo">Fabiano<span>.</span></span>
+    <div class="nav-links">
+      <a onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})">Sobre</a>
+      <a onclick="document.getElementById('exp').scrollIntoView({behavior:'smooth'})">Experiência</a>
+      <a onclick="document.getElementById('proj').scrollIntoView({behavior:'smooth'})">Projetos</a>
+      <a onclick="document.getElementById('hab').scrollIntoView({behavior:'smooth'})">Habilidades</a>
+      <a onclick="document.getElementById('cont').scrollIntoView({behavior:'smooth'})">Contato</a>
+    </div>
+    <a href="https://wa.me/5511958925513" target="_blank" class="nav-cta">
+      <i class="ti ti-phone"></i> WhatsApp
+    </a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-arc"></div>
+  <div class="hero-inner">
+    <!-- Left -->
+    <div class="hero-left reveal">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        🎯 Jovem Aprendiz · Osasco, SP
+      </div>
+      <h1 class="hero-h1">
+        Organizado.<br>Proativo.<br><span class="accent">Focado. ⚡</span>
+      </h1>
+      <p class="hero-sub">
+        📚 Estudante de Técnico em Administração com formação em RH pelo Senac. Pronto para agregar valor real ao seu time.
+      </p>
+      <div class="hero-actions">
+        <a href="https://linkedin.com/in/fabianorochaa" target="_blank" class="btn-dark">
+          <i class="ti ti-brand-linkedin"></i> LinkedIn
+        </a>
+        <a href="mailto:Fabianow9090@gmail.com" class="btn-green">
+          <i class="ti ti-mail"></i> Fale Comigo
+        </a>
+        <a onclick="document.getElementById('proj').scrollIntoView({behavior:'smooth'})" class="btn-outline" style="cursor:pointer">
+          Ver Projetos
+        </a>
+      </div>
+      <div style="margin-top:1.8rem">
+        <span class="hero-loc">
+          <i class="ti ti-map-pin"></i> Osasco, SP — disponível para trabalho e estudos
+        </span>
+      </div>
+    </div>
+
+    <!-- Right — avatar card -->
+    <div class="hero-right reveal" style="transition-delay:.15s">
+      <div class="hero-avatar-wrap" style="position:relative">
+        <span class="hero-initials">FR</span>
+        <div class="hero-avatar-label">
+          <div class="hero-avatar-icon">FR</div>
+          <p class="hero-avatar-name">Fabiano Rocha</p>
+          <p class="hero-avatar-role">Jovem Aprendiz — Adm &amp; RH</p>
+        </div>
+        <div class="hero-badge hero-badge-tl">
+          <i class="ti ti-star-filled" style="font-size:.6rem"></i> 160h em RH
+        </div>
+        <div class="hero-badge hero-badge-br">
+          <i class="ti ti-bolt" style="font-size:.6rem"></i> 100 vendas em 4h
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat reveal">
+      <span class="stat-num">🍬 100</span>
+      <span class="stat-label">Unidades vendidas em apenas 4 horas</span>
+    </div>
+    <div class="stat reveal" style="transition-delay:.07s">
+      <span class="stat-num">🎓 160h</span>
+      <span class="stat-label">Formação certificada em Recursos Humanos</span>
+    </div>
+    <div class="stat reveal" style="transition-delay:.14s">
+      <span class="stat-num">💼 3+</span>
+      <span class="stat-label">Experiências profissionais práticas</span>
+    </div>
+    <div class="stat reveal" style="transition-delay:.21s">
+      <span class="stat-num">📜 5</span>
+      <span class="stat-label">Cursos e certificações concluídos</span>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="section s-light" id="sobre">
+  <div class="sec-inner">
+    <p class="sec-label">👤 Sobre mim</p>
+    <h2 class="sec-h">Quem é <em>Fabiano</em> 🙋‍♂️</h2>
+    <div class="sobre-grid">
+      <div class="sobre-text reveal">
+        <p>
+          🏙️ Tenho 17 anos, moro em Osasco/SP e estou em busca da minha primeira oportunidade formal como <strong>Jovem Aprendiz</strong>. Sou estudante de <strong>Técnico em Administração</strong> e acabei de concluir o curso de <strong>Assistente de RH pelo Senac</strong>.
+        </p>
+        <p>
+          📦 Na prática, já organizei estoques, coordenei equipes em projetos acadêmicos e liderei uma operação de vendas do zero — <strong>100 unidades vendidas em 4 horas</strong> com planejamento, controle e foco total em resultado.
+        </p>
+        <p>
+          🚀 Aprendo rápido, me comunico bem e estou sempre disposto a ir além. Busco um ambiente corporativo que me permita crescer e contribuir de verdade.
+        </p>
+        <div class="chip-wrap" style="margin-top:.5rem">
+          <span class="chip" style="background:rgba(13,13,16,.07);border-color:rgba(13,13,16,.12);color:var(--ink)">Administração</span>
+          <span class="chip" style="background:rgba(13,13,16,.07);border-color:rgba(13,13,16,.12);color:var(--ink)">RH</span>
+          <span class="chip" style="background:rgba(13,13,16,.07);border-color:rgba(13,13,16,.12);color:var(--ink)">Excel</span>
+          <span class="chip" style="background:rgba(13,13,16,.07);border-color:rgba(13,13,16,.12);color:var(--ink)">IA básica</span>
+          <span class="chip" style="background:rgba(13,13,16,.07);border-color:rgba(13,13,16,.12);color:var(--ink)">Inglês básico</span>
+        </div>
+      </div>
+      <div class="sobre-right reveal" style="transition-delay:.1s">
+        <div class="dna-card">
+          <p class="dna-card-label">✦ Meu DNA</p>
+          <div class="dna-row">
+            <span class="dna-num">100</span>
+            <span class="dna-txt">unidades vendidas<br>em 4 horas</span>
+          </div>
+          <div class="dna-row">
+            <span class="dna-num">160h</span>
+            <span class="dna-txt">formação certificada<br>em RH — Senac</span>
+          </div>
+          <div class="dna-divider"></div>
+          <div class="chip-wrap">
+            <span class="chip">Resultados</span>
+            <span class="chip">Liderança</span>
+            <span class="chip">Organização</span>
+            <span class="chip">Comunicação</span>
+          </div>
+        </div>
+        <div class="diffs-card">
+          <p style="font-size:.65rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem">Diferenciais</p>
+          <div class="diff-item">
+            <div class="diff-icon"><i class="ti ti-clock-bolt"></i></div>
+            <span class="diff-text">Aprendizagem rápida e autodidata</span>
+          </div>
+          <div class="diff-item">
+            <div class="diff-icon"><i class="ti ti-target"></i></div>
+            <span class="diff-text">Foco total em resultados concretos</span>
+          </div>
+          <div class="diff-item">
+            <div class="diff-icon"><i class="ti ti-heart-handshake"></i></div>
+            <span class="diff-text">Empatia e escuta ativa genuínas</span>
+          </div>
+          <div class="diff-item">
+            <div class="diff-icon"><i class="ti ti-bulb"></i></div>
+            <span class="diff-text">Criatividade e proatividade no dia a dia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="section s-dark" id="exp">
+  <div class="sec-inner">
+    <p class="sec-label">Trajetória</p>
+    <h2 class="sec-h">Experiência <em>&amp; Vivências</em></h2>
+    <div class="exp-list">
+
+      <div class="exp-card reveal">
+        <div class="exp-year">2024</div>
+        <div class="exp-body">
+          <p class="exp-cargo">Empreendedor — Vendas de Doces</p>
+          <p class="exp-empresa">Autônomo · Osasco/SP</p>
+          <ul class="exp-list-items">
+            <li>Planejamento de metas, produção e controle de estoque do início ao fim.</li>
+            <li><strong>100 unidades vendidas em 4 horas</strong> — resultado de organização e execução.</li>
+            <li>Atendimento direto ao cliente, construindo relacionamento e fidelização.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card reveal" style="transition-delay:.07s">
+        <div class="exp-year">2025</div>
+        <div class="exp-body">
+          <p class="exp-cargo">Coordenador de Projeto Acadêmico</p>
+          <p class="exp-empresa">Senac · Osasco/SP</p>
+          <ul class="exp-list-items">
+            <li>Liderou equipe multidisciplinar para entrega de apresentação institucional.</li>
+            <li>Planejamento, gestão de tempo e comunicação como ferramentas principais.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card reveal" style="transition-delay:.14s">
+        <div class="exp-year">2023</div>
+        <div class="exp-body">
+          <p class="exp-cargo">Ajudante Operacional</p>
+          <p class="exp-empresa">Funilaria · Osasco/SP</p>
+          <ul class="exp-list-items">
+            <li>Apoio em tarefas operacionais, organização do espaço e suporte à equipe.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="section s-alt" id="proj">
+  <div class="sec-inner">
+    <p class="sec-label">O que desenvolvi</p>
+    <h2 class="sec-h">Meus <em>Projetos</em></h2>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-num">01</div>
+        <div class="proj-icon"><i class="ti ti-file-text"></i></div>
+        <p class="proj-title">Currículo ATS-Friendly</p>
+        <p class="proj-desc">Reestruturação estratégica do CV com palavras-chave otimizadas para sistemas ATS — maximizando visibilidade em processos de Jovem Aprendiz.</p>
+        <div class="proj-tags">
+          <span class="p-chip">ATS</span>
+          <span class="p-chip">Carreira</span>
+          <span class="p-chip">Administração</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:.08s">
+        <div class="proj-num">02</div>
+        <div class="proj-icon"><i class="ti ti-school"></i></div>
+        <p class="proj-title">Apresentação Institucional</p>
+        <p class="proj-desc">Coordenação completa de equipe no Senac: da concepção à entrega final. Resultado dentro do prazo, com liderança e gestão de tempo eficazes.</p>
+        <div class="proj-tags">
+          <span class="p-chip">Liderança</span>
+          <span class="p-chip">Equipe</span>
+          <span class="p-chip">Gestão</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:.16s">
+        <div class="proj-num">03</div>
+        <div class="proj-icon"><i class="ti ti-rocket"></i></div>
+        <p class="proj-title">Empreendedorismo em Vendas</p>
+        <p class="proj-desc">Operação completa — produção, estoque, atendimento e fechamento. <strong style="color:#2A7A0A">100 unidades em 4 horas.</strong> Prova real de foco e resultado.</p>
+        <div class="proj-tags">
+          <span class="p-chip">Vendas</span>
+          <span class="p-chip">Estoque</span>
+          <span class="p-chip">Resultado</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section class="section s-dark" id="hab">
+  <div class="sec-inner">
+    <p class="sec-label">Competências</p>
+    <h2 class="sec-h">Minhas <em>Habilidades</em></h2>
+    <div class="hab-grid">
+      <!-- Técnicas -->
+      <div class="reveal">
+        <p class="hab-col-title">✦ Habilidades Técnicas</p>
+        <div class="skill-list">
+          <div class="skill-item" onclick="this.classList.toggle('on')">
+            <div class="skill-item-left">
+              <div class="skill-item-icon"><i class="ti ti-folder"></i></div>
+              <span class="skill-name">Organização de documentos</span>
+            </div>
+            <span class="skill-dot"></span>
+          </div>
+          <div class="skill-item" onclick="this.classList.toggle('on')">
+            <div class="skill-item-left">
+              <div class="skill-item-icon"><i class="ti ti-package"></i></div>
+              <span class="skill-name">Controle de estoque</span>
+            </div>
+            <span class="skill-dot"></span>
+          </div>
+          <div class="skill-item" onclick="this.classList.toggle('on')">
+            <div class="skill-item-left">
+              <div class="skill-item-icon"><i class="ti ti-headset"></i></div>
+              <span class="skill-name">Atendimento ao público</span>
+            </div>
+            <span class="skill-dot"></span>
+          </div>
+          <div class="skill-item" onclick="this.classList.toggle('on')">
+            <div class="skill-item-left">
+              <div class="skill-item-icon"><i class="ti ti-table"></i></div>
+              <span class="skill-name">Pacote Office — Excel básico</span>
+            </div>
+            <span class="skill-dot"></span>
+          </div>
+          <div class="skill-item" onclick="this.classList.toggle('on')">
+            <div class="skill-item-left">
+              <div class="skill-item-icon"><i class="ti ti-robot"></i></div>
+              <span class="skill-name">Inteligência Artificial básica</span>
+            </div>
+            <span class="skill-dot"></span>
+          </div>
+        </div>
+      </div>
+      <!-- Soft skills -->
+      <div class="reveal" style="transition-delay:.1s">
+        <p class="hab-col-title">✦ Soft Skills</p>
+        <div class="soft-grid">
+          <div class="soft-card"><i class="ti ti-users"></i><span>Trabalho em equipe</span></div>
+          <div class="soft-card"><i class="ti ti-bolt"></i><span>Proatividade</span></div>
+          <div class="soft-card"><i class="ti ti-message-circle"></i><span>Comunicação</span></div>
+          <div class="soft-card"><i class="ti ti-clock"></i><span>Gestão de tempo</span></div>
+          <div class="soft-card"><i class="ti ti-heart"></i><span>Empatia</span></div>
+          <div class="soft-card"><i class="ti ti-ear"></i><span>Escuta ativa</span></div>
+          <div class="soft-card"><i class="ti ti-pencil"></i><span>Criatividade</span></div>
+          <div class="soft-card"><i class="ti ti-shield-check"></i><span>Responsabilidade</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section class="section s-dark" id="cur" style="padding-top:0;padding-bottom:5.5rem">
+  <div class="sec-inner">
+    <p class="sec-label">Educação</p>
+    <h2 class="sec-h">Cursos e <em>Certificações</em></h2>
+
+    <div class="cur-hero reveal">
+      <div>
+        <span class="cur-badge">Formação Principal</span>
+        <p class="cur-hero-title">Técnico em Administração</p>
+        <p class="cur-hero-inst">E.E. Dr. Américo Marco Antônio · Osasco/SP</p>
+      </div>
+      <span class="cur-status"><i class="ti ti-clock"></i> Em andamento — 2027</span>
+    </div>
+
+    <div class="cur-grid">
+      <div class="cur-card reveal">
+        <div class="cur-icon"><i class="ti ti-building"></i></div>
+        <div>
+          <p class="cur-title">Assistente de Recursos Humanos</p>
+          <p class="cur-inst">Senac Osasco/SP</p>
+          <div class="cur-meta"><span class="cur-carga">160h</span><span class="cur-ano">2025 · Concluído</span></div>
+        </div>
+      </div>
+      <div class="cur-card reveal" style="transition-delay:.07s">
+        <div class="cur-icon"><i class="ti ti-table"></i></div>
+        <div>
+          <p class="cur-title">Excel Básico</p>
+          <p class="cur-inst">Fundação Bradesco</p>
+          <div class="cur-meta"><span class="cur-carga">15h</span><span class="cur-ano">2026 · Concluído</span></div>
+        </div>
+      </div>
+      <div class="cur-card reveal" style="transition-delay:.14s">
+        <div class="cur-icon"><i class="ti ti-robot"></i></div>
+        <div>
+          <p class="cur-title">Fundamentos de Inteligência Artificial</p>
+          <p class="cur-inst">Google</p>
+          <div class="cur-meta"><span class="cur-ano">2026 · Concluído</span></div>
+        </div>
+      </div>
+      <div class="cur-card reveal" style="transition-delay:.21s">
+        <div class="cur-icon"><i class="ti ti-language"></i></div>
+        <div>
+          <p class="cur-title">Inglês</p>
+          <p class="cur-inst">EasyTech Profissões</p>
+          <div class="cur-meta"><span class="cur-ano">Em andamento · 2027</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDIOMAS -->
+<div class="lang-strip">
+  <div class="lang-inner">
+    <span class="lang-label">Idiomas</span>
+    <div class="lang-items">
+      <div class="lang-pill">
+        <span class="lang-dot" style="background:var(--green)"></span>
+        <span class="lang-name">Português</span>
+        <span class="lang-lvl">— Nativo</span>
+      </div>
+      <div class="lang-pill">
+        <span class="lang-dot" style="background:#B0B0C2"></span>
+        <span class="lang-name">Inglês</span>
+        <span class="lang-lvl">— Básico</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<section class="section s-light" id="cont">
+  <div class="sec-inner">
+    <p class="sec-label">Vamos conversar</p>
+    <h2 class="sec-h">Entre em <em>Contato</em></h2>
+    <div class="cont-grid">
+
+      <!-- CTA card -->
+      <div class="cont-cta reveal">
+        <p class="cont-cta-tag">Oportunidades abertas</p>
+        <p class="cont-cta-h">Jovem Aprendiz<br>pronto para começar.</p>
+        <p class="cont-cta-sub">Aberto a networking, conexões profissionais e oportunidades de aprendizado.</p>
+        <div class="cont-cta-actions">
+          <a href="https://linkedin.com/in/fabianorochaa" target="_blank" class="btn-dark" style="background:#0A66C2;box-shadow:0 4px 18px rgba(10,102,194,.3)">
+            <i class="ti ti-brand-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://wa.me/5511958925513" target="_blank" class="btn-dark" style="background:#25D366;color:#0D0D10;box-shadow:0 4px 18px rgba(37,211,102,.3)">
+            <i class="ti ti-brand-whatsapp"></i> WhatsApp
+          </a>
+          <a href="mailto:Fabianow9090@gmail.com" class="btn-outline" style="border-color:rgba(0,0,0,.25)">
+            <i class="ti ti-mail"></i> E-mail
+          </a>
+        </div>
+      </div>
+
+      <!-- LinkedIn -->
+      <a href="https://linkedin.com/in/fabianorochaa" target="_blank" class="cont-card li reveal" style="transition-delay:.07s">
+        <div class="cont-card-top">
+          <div class="cont-card-ico"><i class="ti ti-brand-linkedin"></i></div>
+          <span class="cont-arrow"><i class="ti ti-arrow-up-right"></i></span>
+        </div>
+        <p class="cont-brand">LinkedIn</p>
+        <p class="cont-label">Perfil profissional</p>
+        <p class="cont-val">in/fabianorochaa</p>
+      </a>
+
+      <!-- E-mail -->
+      <a href="mailto:Fabianow9090@gmail.com" class="cont-card em reveal" style="transition-delay:.12s">
+        <div class="cont-card-top">
+          <div class="cont-card-ico"><i class="ti ti-mail"></i></div>
+          <span class="cont-arrow"><i class="ti ti-arrow-up-right"></i></span>
+        </div>
+        <p class="cont-brand">E-mail</p>
+        <p class="cont-label">Mensagem direta</p>
+        <p class="cont-val">Fabianow9090@gmail.com</p>
+      </a>
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/5511958925513" target="_blank" class="cont-card wa reveal" style="transition-delay:.17s">
+        <div class="cont-card-top">
+          <div class="cont-card-ico"><i class="ti ti-brand-whatsapp"></i></div>
+          <span class="cont-arrow"><i class="ti ti-arrow-up-right"></i></span>
+        </div>
+        <p class="cont-brand">WhatsApp</p>
+        <p class="cont-label">Chat rápido</p>
+        <p class="cont-val">(11) 95892-5513</p>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://instagram.com/fabizinx0" target="_blank" class="cont-card ig reveal" style="transition-delay:.22s">
+        <div class="cont-card-top">
+          <div class="cont-card-ico"><i class="ti ti-brand-instagram"></i></div>
+          <span class="cont-arrow"><i class="ti ti-arrow-up-right"></i></span>
+        </div>
+        <p class="cont-brand">Instagram</p>
+        <p class="cont-label">Acompanhe minha jornada</p>
+        <p class="cont-val">@fabizinx0</p>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM HIGHLIGHT STRIP -->
+<div class="ig-strip">
+  <div class="ig-inner">
+    <div class="ig-info">
+      <div class="ig-avatar"><i class="ti ti-brand-instagram"></i></div>
+      <div>
+        <p class="ig-handle">@fabizinx0</p>
+        <p class="ig-sub">Me siga no Instagram para acompanhar minha jornada</p>
+      </div>
+    </div>
+    <a href="https://instagram.com/fabizinx0" target="_blank" class="ig-btn">
+      <i class="ti ti-brand-instagram"></i> Seguir no Instagram
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-name">Fabiano <span>Rocha</span></p>
+  <p class="footer-ig">@fabizinx0 · instagram.com/fabizinx0</p>
+  <p class="footer-copy">© 2026 · OSASCO, SP · JOVEM APRENDIZ — ADMINISTRATIVO &amp; RH</p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Hero auto-reveal
+document.querySelectorAll('.hero .reveal').forEach((el,i)=>{
+  setTimeout(()=>el.classList.add('vis'),i*160+120);
+});
+</script>
+</body>
+</html>
